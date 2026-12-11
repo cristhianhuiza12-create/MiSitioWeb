@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrollo de aplicaciones | Guía Symfony</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-body-secondary text-dark">
+
+    <header class="container mt-4 bg-dark text-white rounded-top-4 py-3">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-2 p-3 d-flex justify-content-center">
+                <a href="index.html">
+                    <img src="imagenes/logo-symfony.jpg" alt="Logo Guía Symfony" width="120" height="120"
+                        class="img-fluid p-2 border border-3 border-info rounded-circle bg-white">
+                </a>
+            </div>
+
+            <nav class="navbar navbar-expand-lg bg-dark col-12 col-lg-10" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold text-white" href="index.html">Guía Symfony</a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="index.html">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="guia.html">Guía</a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Documentación
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="instalacion.html">Instalación</a></li>
+                                    <li><a class="dropdown-item" href="arquitectura.html">Arquitectura</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item active" href="desarrollo.html">Desarrollo de aplicaciones</a></li>
+                                    <li><a class="dropdown-item" href="ecosistema.html">Ecosistema y comunidad</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="recursos.html">Recursos</a>
+                            </li>
+                        </ul>
+
+                        <form class="d-flex" role="search" onsubmit="buscarPagina(event)">
+                            <input class="form-control me-2 bg-white text-dark border-info" type="search" id="busqueda"
+                                placeholder="Buscar" aria-label="Buscar" required>
+                            <button class="btn btn-info fw-semibold" type="submit">Buscar</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container bg-secondary-subtle p-4 text-dark">
+        <div class="row">
+
+            <section class="col-12 col-lg-8 p-4 bg-white text-dark">
+                <h3 class="text-dark fw-bold">Desarrollo de aplicaciones con Symfony</h3>
+                <p>
+                    Esta sección muestra, con ejemplos simplificados que siguen las convenciones de la documentación
+                    oficial, el flujo de trabajo habitual al construir una aplicación. Abre cada tema para ver el código.
+                </p>
+
+                <div class="accordion mb-4" id="acordeonDesarrollo">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item1" aria-expanded="true" aria-controls="item1">
+                                Rutas y controladores
+                            </button>
+                        </h2>
+                        <div id="item1" class="accordion-collapse collapse show" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Un controlador es un método PHP que recibe una petición y devuelve una respuesta. Normalmente es una clase dentro de <code class="text-info">src/Controller/</code> que extiende <code class="text-info">AbstractController</code>, que ofrece atajos para renderizar plantillas, redirigir o generar URL. Las rutas se declaran con atributos de PHP encima del método:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>&lt;?php
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+class NumeroController extends AbstractController
+{
+    #[Route('/numero/{max}', name: 'app_numero', requirements: ['max' =&gt; '\d+'])]
+    public function numero(int $max = 100): Response
+    {
+        $numero = random_int(0, $max);
+
+        return $this-&gt;render('numero/index.html.twig', [
+            'numero' =&gt; $numero,
+        ]);
+    }
+}</code></pre>
+                                <p>La ruta <code class="text-info">/numero/{max}</code> captura un parámetro numérico gracias a <code class="text-info">requirements</code>, y Symfony lo convierte al tipo <code class="text-info">int</code>. El nombre <code class="text-info">app_numero</code> permite generar URL sin escribirlas a mano. Para listar todas las rutas usa <code class="text-info">php bin/console debug:router</code>.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item2" aria-expanded="false" aria-controls="item2">
+                                Plantillas con Twig
+                            </button>
+                        </h2>
+                        <div id="item2" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Twig es el motor de plantillas oficial: rápido, flexible y seguro, porque escapa automáticamente la salida para prevenir ataques XSS. Las plantillas se organizan por herencia: una plantilla base define bloques que las hijas rellenan.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>{# templates/numero/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Número aleatorio{% endblock %}
+
+{% block body %}
+    &lt;h1&gt;Tu número es {{ numero }}&lt;/h1&gt;
+    &lt;a href="{{ path('app_numero', {max: 10}) }}"&gt;Probar con 10&lt;/a&gt;
+{% endblock %}</code></pre>
+                                <p>Twig incluye filtros, funciones, estructuras de control y extensiones propias. La función <code class="text-info">path()</code> genera URL a partir del nombre de la ruta.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item3" aria-expanded="false" aria-controls="item3">
+                                Persistencia con Doctrine ORM
+                            </button>
+                        </h2>
+                        <div id="item3" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Symfony se integra con Doctrine, que incluye el ORM (mapeo objeto-relacional) y la capa DBAL. Las tablas se representan con clases PHP llamadas <em>entidades</em>, y el mapeo se declara con atributos.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>&lt;?php
+namespace App\Entity;
+
+use App\Repository\ProductoRepository;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+#[ORM\Entity(repositoryClass: ProductoRepository::class)]
+class Producto
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    private ?string $nombre = null;
+
+    #[ORM\Column]
+    #[Assert\Positive]
+    private ?int $precio = null;
+
+    // getters y setters...
+}</code></pre>
+                                <p>El flujo de trabajo con la base de datos se apoya en comandos de MakerBundle y Doctrine Migrations:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>php bin/console make:entity Producto                 # crear o modificar una entidad
+php bin/console make:migration                      # generar la migración SQL
+php bin/console doctrine:migrations:migrate         # aplicar la migración</code></pre>
+                                <p>Para guardar datos se inyecta el <code class="text-info">EntityManagerInterface</code> en el controlador y se usan <code class="text-info">persist()</code> y <code class="text-info">flush()</code>:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>#[Route('/producto/nuevo', name: 'producto_nuevo')]
+public function nuevo(EntityManagerInterface $em): Response
+{
+    $producto = new Producto();
+    $producto-&gt;setNombre('Teclado');
+    $producto-&gt;setPrecio(100);
+
+    $em-&gt;persist($producto);   // marca el objeto para guardarlo
+    $em-&gt;flush();              // ejecuta las consultas SQL
+
+    return new Response('Guardado con id ' . $producto-&gt;getId());
+}</code></pre>
+                                <p>Las consultas más complejas se definen en los <em>repositorios</em> con DQL (Doctrine Query Language) o con el <code class="text-info">QueryBuilder</code>.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item4" aria-expanded="false" aria-controls="item4">
+                                Formularios y validación
+                            </button>
+                        </h2>
+                        <div id="item4" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>El componente Form describe un formulario como una clase PHP, procesa los datos enviados y los vincula con un objeto. El componente Validator comprueba reglas de negocio con restricciones como <code class="text-info">NotBlank</code> y <code class="text-info">Positive</code>. Los formularios incluyen protección CSRF y en Twig se muestran con <code class="text-info">form_start()</code>, <code class="text-info">form_row()</code> y <code class="text-info">form_end()</code>.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>class ProductoType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            -&gt;add('nombre', TextType::class)
+            -&gt;add('precio', IntegerType::class)
+            -&gt;add('guardar', SubmitType::class);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver-&gt;setDefaults(['data_class' =&gt; Producto::class]);
+    }
+}</code></pre>
+                                <p>En el controlador se crea el formulario, se procesa la petición con <code class="text-info">handleRequest()</code> y se comprueba <code class="text-info">isSubmitted()</code> e <code class="text-info">isValid()</code> antes de guardar.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item5" aria-expanded="false" aria-controls="item5">
+                                Seguridad
+                            </button>
+                        </h2>
+                        <div id="item5" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>El componente Security ofrece <strong>autenticación</strong> (verificar quién es el usuario) y <strong>autorización</strong> (decidir qué puede hacer). Se configura en <code class="text-info">config/packages/security.yaml</code>: algoritmos de cifrado de contraseñas, proveedores de usuarios, cortafuegos (<em>firewalls</em>) y reglas de acceso.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code># config/packages/security.yaml
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+    firewalls:
+        main:
+            lazy: true
+            provider: app_user_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+            logout:
+                path: app_logout
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }</code></pre>
+                                <p>MakerBundle facilita el trabajo con <code class="text-info">make:user</code> y <code class="text-info">make:auth</code>. Las contraseñas nunca se guardan en texto plano. Para decisiones más finas existen los <em>voters</em> y el atributo <code class="text-info">#[IsGranted('ROLE_ADMIN')]</code>.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item6" aria-expanded="false" aria-controls="item6">
+                                Contenedor de servicios e inyección de dependencias
+                            </button>
+                        </h2>
+                        <div id="item6" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Un <em>servicio</em> es cualquier objeto que realiza una tarea útil (enviar un correo, registrar un mensaje, calcular un precio). El contenedor de servicios crea esos objetos y gestiona sus dependencias. Con el <em>autowiring</em> basta declarar el tipo en el constructor y Symfony lo inyecta:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>class GeneradorCodigo
+{
+    public function __construct(private LoggerInterface $logger) {}
+
+    public function generar(): string
+    {
+        $codigo = bin2hex(random_bytes(4));
+        $this-&gt;logger-&gt;info('Código generado', ['codigo' =&gt; $codigo]);
+
+        return $codigo;
+    }
+}</code></pre>
+                                <p>La configuración por defecto de <code class="text-info">config/services.yaml</code> registra como servicios las clases de <code class="text-info">src/</code> y activa la autoconfiguración:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'</code></pre>
+                                <p>Los comandos <code class="text-info">php bin/console debug:container</code> y <code class="text-info">php bin/console debug:autowiring</code> muestran los servicios disponibles.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item7" aria-expanded="false" aria-controls="item7">
+                                Eventos, Messenger y consola
+                            </button>
+                        </h2>
+                        <div id="item7" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p><strong>Eventos.</strong> El componente EventDispatcher ejecuta código en respuesta a eventos del núcleo o propios. Con <code class="text-info">#[AsEventListener]</code> se registra un escucha:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>#[AsEventListener(event: KernelEvents::RESPONSE)]
+class CabeceraListener
+{
+    public function __invoke(ResponseEvent $event): void
+    {
+        $event-&gt;getResponse()-&gt;headers-&gt;set('X-App', 'demo');
+    }
+}</code></pre>
+                                <p><strong>Messenger.</strong> Implementa un bus de mensajes: un mensaje (objeto sencillo) y un <em>handler</em> que lo procesa, de forma síncrona o asíncrona (Doctrine, RabbitMQ, Redis o colas en la nube). Sirve para tareas lentas, como enviar correos o generar informes. Se procesan con <code class="text-info">php bin/console messenger:consume async</code>.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>class EnviarBienvenida
+{
+    public function __construct(public readonly int $usuarioId) {}
+}
+
+#[AsMessageHandler]
+class EnviarBienvenidaHandler
+{
+    public function __invoke(EnviarBienvenida $mensaje): void
+    {
+        // Lógica para enviar el correo al usuario indicado
+    }
+}
+
+// En un controlador, con MessageBusInterface $bus inyectado:
+$bus-&gt;dispatch(new EnviarBienvenida(5));</code></pre>
+                                <p><strong>Consola.</strong> El componente Console crea comandos propios para mantenimiento, importaciones o procesos programados, registrados con <code class="text-info">#[AsCommand]</code> y ejecutados con <code class="text-info">php bin/console</code>.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>#[AsCommand(name: 'app:saludar', description: 'Saluda al nombre indicado')]
+class SaludarCommand extends Command
+{
+    protected function configure(): void
+    {
+        $this-&gt;addArgument('nombre', InputArgument::REQUIRED, 'Nombre a saludar');
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        $output-&gt;writeln('Hola, ' . $input-&gt;getArgument('nombre'));
+
+        return Command::SUCCESS;
+    }
+}</code></pre>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item8" aria-expanded="false" aria-controls="item8">
+                                Pruebas y depuración
+                            </button>
+                        </h2>
+                        <div id="item8" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Symfony se integra con PHPUnit y ofrece clases base para pruebas unitarias, de integración con el núcleo (<code class="text-info">KernelTestCase</code>) y funcionales que simulan un navegador (<code class="text-info">WebTestCase</code>). Para pruebas de extremo a extremo con un navegador real existe Panther.</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>class NumeroControllerTest extends WebTestCase
+{
+    public function testNumeroDevuelveRespuestaCorrecta(): void
+    {
+        $client = static::createClient();
+        $client-&gt;request('GET', '/numero/10');
+
+        $this-&gt;assertResponseIsSuccessful();
+        $this-&gt;assertSelectorExists('h1');
+    }
+}</code></pre>
+                                <p>En desarrollo, el <em>Profiler</em> y la barra de depuración web muestran tiempos, consultas, rutas, eventos y usuario autenticado. <code class="text-info">dump()</code> (VarDumper) inspecciona variables, y comandos como <code class="text-info">debug:router</code>, <code class="text-info">debug:config</code>, <code class="text-info">lint:twig</code> y <code class="text-info">lint:yaml</code> detectan errores antes de ejecutar.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#item9" aria-expanded="false" aria-controls="item9">
+                                Buenas prácticas y despliegue
+                            </button>
+                        </h2>
+                        <div id="item9" class="accordion-collapse collapse" data-bs-parent="#acordeonDesarrollo">
+                            <div class="accordion-body">
+                                <p>Recomendaciones de la documentación oficial para aplicaciones mantenibles:</p>
+                                <ul><li>Mantener la lógica de negocio en servicios; los controladores deben ser delgados.</li><li>Usar inyección de dependencias con autowiring en lugar de acceder al contenedor directamente.</li><li>Declarar rutas con atributos y definir la configuración con variables de entorno y secretos, no con valores fijos.</li><li>Escribir pruebas automatizadas, al menos funcionales para las rutas críticas.</li><li>Mantener las dependencias actualizadas y retirar de forma progresiva lo obsoleto.</li><li>Aplicar las recomendaciones de seguridad: cifrado de contraseñas, protección CSRF y control de acceso por roles.</li></ul>
+                                <p>Para el <strong>despliegue</strong> se prepara la aplicación para producción y se sirve solo el directorio <code class="text-info">public/</code> con un servidor web como Apache o Nginx:</p>
+                                <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code># En el servidor de producción
+APP_ENV=prod composer install --no-dev --optimize-autoloader
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console cache:clear</code></pre>
+                                <p>No uses el servidor local de Symfony CLI en producción, desactiva las herramientas de depuración y verifica que <code class="text-info">var/</code> tenga permisos de escritura para caché y registros.</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h3 class="text-dark fw-bold mt-4">También te puede interesar</h3>
+                <div class="row g-3">
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-instalacion.jpg" class="card-img-top object-fit-cover" alt="Instalación de Symfony">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Instalación de Symfony</h5>
+                                
+                                <p class="card-text">Requisitos, comandos y primeros pasos para crear un proyecto.</p>
+                                <a href="instalacion.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-arquitectura.jpg" class="card-img-top object-fit-cover" alt="Arquitectura de Symfony">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Arquitectura de Symfony</h5>
+                                
+                                <p class="card-text">Componentes, patrones de diseño y ciclo petición-respuesta.</p>
+                                <a href="arquitectura.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-ecosistema.jpg" class="card-img-top object-fit-cover" alt="Ecosistema de Symfony">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Ecosistema y comunidad</h5>
+                                
+                                <p class="card-text">Herramientas, ventajas, comparación con Laravel y casos de uso.</p>
+                                <a href="ecosistema.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </section>
+
+            <aside class="col-12 col-lg-4 p-4 bg-info-subtle text-dark rounded-end-3">
+                <h3 class="text-info-emphasis fw-bold">Información de la guía</h3>
+
+                <div class="list-group shadow-lg mb-4">
+                    <a href="index.html" class="list-group-item list-group-item-action">Conoce Symfony</a>
+                    <a href="guia.html" class="list-group-item list-group-item-action">Guía</a>
+                    <a href="componentes.html" class="list-group-item list-group-item-action">Componentes</a>
+                    <a href="versiones.html" class="list-group-item list-group-item-action">Versiones</a>
+                </div>
+
+                <h3 class="text-info-emphasis fw-bold">LOGO SYMFONY</h3>
+                <figure class="figure">
+                    <img src="imagenes/logo-symfony.jpg" class="figure-img img-fluid rounded border border-dark border-2" alt="Logo Symfony">
+                    <figcaption class="figure-caption text-dark fw-semibold">LOGO SYMFONY.</figcaption>
+                </figure>
+
+                <h3 class="text-info-emphasis fw-bold">Enlaces oficiales</h3>
+                <div class="list-group shadow-lg mb-4">
+                    <a href="https://symfony.com/doc/current/index.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                    <a href="https://symfony.com/releases" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Versiones y soporte</a>
+                    <a href="https://github.com/symfony/symfony" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                    <a href="https://getcomposer.org/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Composer</a>
+                    <a href="https://twig.symfony.com/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Twig</a>
+                    <a href="https://www.doctrine-project.org/projects/orm.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Doctrine ORM</a>
+                </div>
+
+                <h3 class="my-4 text-info-emphasis fw-bold">Ficha técnica</h3>
+                <ul class="list-group shadow-lg">
+                    <li class="list-group-item"><strong>Creador:</strong> Fabien Potencier (SensioLabs)</li>
+                    <li class="list-group-item"><strong>Primera versión:</strong> 2005 (1.0 estable en 2007)</li>
+                    <li class="list-group-item"><strong>Lenguaje:</strong> PHP</li>
+                    <li class="list-group-item"><strong>Licencia:</strong> MIT (software libre)</li>
+                    <li class="list-group-item"><strong>Versión estable:</strong> 8.2 (parche 8.2.1, diciembre de 2026)</li>
+                    <li class="list-group-item"><strong>Versión LTS:</strong> 7.4</li>
+                </ul>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="container rounded-bottom-4 overflow-hidden">
+        <div class="row">
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Quiénes somos</h4>
+                <p class="lh-lg">
+                    Somos estudiantes de Ingeniería de Sistemas de la Universidad Boliviana de Informática.
+                    Esta guía forma parte del trabajo de Tecnología II sobre Symfony, el framework de código
+                    abierto basado en PHP, y resume el contenido de nuestro informe técnico.
+                </p>
+                <a href="recursos.html#creditos" class="btn btn-outline-info btn-sm fw-semibold">Ver integrantes</a>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Aprende Symfony</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/book" class="link-info" target="_blank" rel="noopener noreferrer">Libro oficial: Symfony: The Fast Track</a></li>
+                    <li><a href="https://symfony.com/doc/current/best_practices.html" class="link-info" target="_blank" rel="noopener noreferrer">Buenas prácticas oficiales</a></li>
+                    <li><a href="https://github.com/symfony/demo" class="link-info" target="_blank" rel="noopener noreferrer">Aplicación de ejemplo Symfony Demo</a></li>
+                    <li><a href="https://symfonycasts.com/" class="link-info" target="_blank" rel="noopener noreferrer">Cursos en video de SymfonyCasts</a></li>
+                </ul>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Comunidad</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/blog/" class="link-info" target="_blank" rel="noopener noreferrer">Blog oficial y novedades</a></li>
+                    <li><a href="https://symfony.com/slack" class="link-info" target="_blank" rel="noopener noreferrer">Slack de Symfony</a></li>
+                    <li><a href="https://stackoverflow.com/questions/tagged/symfony" class="link-info" target="_blank" rel="noopener noreferrer">Preguntas en Stack Overflow</a></li>
+                    <li><a href="https://live.symfony.com/" class="link-info" target="_blank" rel="noopener noreferrer">Conferencias SymfonyLive y SymfonyCon</a></li>
+                </ul>
+            </section>
+
+        </div>
+        <p class="row bg-black text-white-50 small mb-0 py-2 justify-content-center">Symfony es una marca registrada de Symfony SAS. Trabajo académico sin fines comerciales.</p>
+    </footer>
+
+    <!-- Funcion de busqueda -->
+    <script>
+        function buscarPagina(event) {
+            event.preventDefault();
+
+            var texto = document.getElementById("busqueda").value.toLowerCase().trim();
+
+            var paginas = {
+                "inicio": "index.html",
+                "symfony": "index.html",
+                "guia": "guia.html",
+                "guía": "guia.html",
+                "instalacion": "instalacion.html",
+                "instalación": "instalacion.html",
+                "composer": "instalacion.html",
+                "requisitos": "instalacion.html",
+                "estructura": "instalacion.html",
+                "flex": "instalacion.html",
+                "arquitectura": "arquitectura.html",
+                "historia": "arquitectura.html",
+                "patrones": "arquitectura.html",
+                "desarrollo": "desarrollo.html",
+                "rutas": "desarrollo.html",
+                "controladores": "desarrollo.html",
+                "twig": "desarrollo.html",
+                "doctrine": "desarrollo.html",
+                "formularios": "desarrollo.html",
+                "seguridad": "desarrollo.html",
+                "pruebas": "desarrollo.html",
+                "despliegue": "desarrollo.html",
+                "ecosistema": "ecosistema.html",
+                "comunidad": "ecosistema.html",
+                "laravel": "ecosistema.html",
+                "ventajas": "ecosistema.html",
+                "componentes": "componentes.html",
+                "versiones": "versiones.html",
+                "lts": "versiones.html",
+                "recursos": "recursos.html",
+                "aprender": "recursos.html",
+                "comunidad oficial": "recursos.html",
+                "integrantes": "recursos.html",
+                "creditos": "recursos.html",
+                "créditos": "recursos.html",
+                "contacto": "recursos.html"
+            };
+
+            if (paginas[texto]) {
+                window.location.href = paginas[texto];
+            } else {
+                alert("No se encontró ninguna página con ese nombre.");
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación | Guía Symfony</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-body-secondary text-dark">
+
+    <header class="container mt-4 bg-dark text-white rounded-top-4 py-3">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-2 p-3 d-flex justify-content-center">
+                <a href="index.html">
+                    <img src="imagenes/logo-symfony.jpg" alt="Logo Guía Symfony" width="120" height="120"
+                        class="img-fluid p-2 border border-3 border-info rounded-circle bg-white">
+                </a>
+            </div>
+
+            <nav class="navbar navbar-expand-lg bg-dark col-12 col-lg-10" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold text-white" href="index.html">Guía Symfony</a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="index.html">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="guia.html">Guía</a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Documentación
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item active" href="instalacion.html">Instalación</a></li>
+                                    <li><a class="dropdown-item" href="arquitectura.html">Arquitectura</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="desarrollo.html">Desarrollo de aplicaciones</a></li>
+                                    <li><a class="dropdown-item" href="ecosistema.html">Ecosistema y comunidad</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="recursos.html">Recursos</a>
+                            </li>
+                        </ul>
+
+                        <form class="d-flex" role="search" onsubmit="buscarPagina(event)">
+                            <input class="form-control me-2 bg-white text-dark border-info" type="search" id="busqueda"
+                                placeholder="Buscar" aria-label="Buscar" required>
+                            <button class="btn btn-info fw-semibold" type="submit">Buscar</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container bg-secondary-subtle p-4 text-dark">
+        <div class="row">
+
+            <section class="col-12 col-lg-8 p-4 bg-white text-dark">
+                <h3 class="text-dark fw-bold">Instalación de Symfony</h3>
+
+                <article class="mb-4">
+                    <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                        <div class="ratio ratio-16x9">
+                            <img src="imagenes/nota-instalacion.jpg" class="card-img-top object-fit-cover" alt="Instalación de Symfony">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Cómo instalar Symfony y crear tu primer proyecto</h5>
+                            <p class="card-text">Symfony se instala con Composer, el gestor de dependencias de PHP, y opcionalmente con <strong>Symfony CLI</strong>, una herramienta de línea de comandos que además incluye un servidor web local para desarrollo. Antes de empezar revisa los requisitos.</p>
+                            <h6 class="fw-bold text-info mt-4">1. Requisitos</h6>
+                            <ul class="mb-3"><li>Una versión de <strong>PHP</strong> compatible con la versión de Symfony que elijas.</li><li><strong>Composer</strong> para gestionar las dependencias.</li><li><strong>Symfony CLI</strong> (opcional) para crear proyectos y levantar el servidor local.</li><li>Un servidor de <strong>base de datos</strong> si la aplicación usará persistencia.</li></ul>
+                            <div class="table-responsive"><table class="table table-dark table-striped table-bordered align-middle"><thead><tr><th scope="col">Versión de Symfony</th><th scope="col">PHP mínimo</th></tr></thead><tbody>
+<tr><th scope="row">Symfony 8.x</th><td>PHP 8.4 o superior</td></tr>
+<tr><th scope="row">Symfony 7.4 (LTS)</th><td>PHP 8.2 o superior</td></tr>
+<tr><th scope="row">Symfony 6.4 (LTS)</th><td>PHP 8.1 o superior</td></tr>
+</tbody></table></div>
+                            <h6 class="fw-bold text-info mt-4">2. Crear el proyecto</h6>
+                            <p class="card-text">La documentación oficial presenta dos vías. Elige una:</p>
+                            <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code># Opción 1: con Symfony CLI (proyecto web completo)
+symfony new mi_proyecto --webapp
+
+# Opción 2: con Composer (instalación mínima o "skeleton")
+composer create-project symfony/skeleton mi_proyecto
+cd mi_proyecto
+composer require webapp</code></pre>
+                            <p class="card-text">La opción <code class="text-info">--webapp</code> instala los paquetes habituales de una aplicación web tradicional (Twig, Doctrine, formularios, seguridad y el Profiler). El <em>skeleton</em> instala solo lo indispensable, como un microframework, y tú agregas lo que necesites.</p>
+                            <h6 class="fw-bold text-info mt-4">3. Iniciar el servidor local</h6>
+                            <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>cd mi_proyecto
+symfony server:start</code></pre>
+                            <p class="card-text">La terminal muestra la dirección local donde abrir la aplicación en el navegador. El servidor de Symfony CLI es solo para desarrollo: no se usa en producción.</p>
+                            <h6 class="fw-bold text-info mt-4">4. Symfony Flex y las recetas</h6>
+                            <p class="card-text">Flex es un plugin de Composer (desde Symfony 4) que automatiza la instalación y configuración de paquetes. Cuando ejecutas <code class="text-info">composer require</code> sobre un paquete compatible, Flex aplica una <em>receta</em> que crea archivos de configuración, añade variables de entorno o registra el bundle sin intervención manual. También permite instalar <em>packs</em> (metapaquetes) y usar alias cortos.</p>
+                            <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code>composer require orm   # instala Doctrine ORM y deja la configuración lista</code></pre>
+                            <h6 class="fw-bold text-info mt-4">5. Entornos y variables de configuración</h6>
+                            <p class="card-text">Symfony distingue entornos de ejecución: <code class="text-info">dev</code> (desarrollo), <code class="text-info">prod</code> (producción) y <code class="text-info">test</code> (pruebas), definidos con la variable <code class="text-info">APP_ENV</code>. La configuración sensible se guarda en archivos <code class="text-info">.env</code>: el <code class="text-info">.env</code> se versiona con valores por defecto y los valores reales de cada máquina van en <code class="text-info">.env.local</code>, que no debe subirse al repositorio.</p>
+                            <pre class="bg-black text-white p-3 rounded-3 overflow-auto"><code># .env
+APP_ENV=dev
+APP_SECRET=cambia_este_valor
+DATABASE_URL="postgresql://usuario:clave@127.0.0.1:5432/mi_base?serverVersion=16&amp;charset=utf8"</code></pre>
+                            <h6 class="fw-bold text-info mt-4" id="estructura">6. Estructura de directorios</h6>
+                            <p class="card-text">Desde Symfony 4 los proyectos comparten una estructura estandarizada. Esta es la de un proyecto web típico:</p>
+                            <div class="table-responsive"><table class="table table-dark table-striped table-bordered align-middle"><thead><tr><th scope="col">Elemento</th><th scope="col">Contenido</th></tr></thead><tbody>
+<tr><th scope="row"><code class="text-info">bin/</code></th><td>Ejecutables del proyecto; el más importante es <code class="text-info">bin/console</code>, la consola de comandos.</td></tr>
+<tr><th scope="row"><code class="text-info">config/</code></th><td>Configuración de la aplicación: paquetes (<code class="text-info">config/packages/</code>), rutas (<code class="text-info">config/routes.yaml</code>) y servicios (<code class="text-info">config/services.yaml</code>).</td></tr>
+<tr><th scope="row"><code class="text-info">migrations/</code></th><td>Migraciones de base de datos generadas con Doctrine Migrations.</td></tr>
+<tr><th scope="row"><code class="text-info">public/</code></th><td>Directorio público accesible desde el servidor web; contiene el controlador frontal <code class="text-info">index.php</code>.</td></tr>
+<tr><th scope="row"><code class="text-info">src/</code></th><td>Código PHP de la aplicación: controladores, entidades, servicios y repositorios.</td></tr>
+<tr><th scope="row"><code class="text-info">templates/</code></th><td>Plantillas Twig.</td></tr>
+<tr><th scope="row"><code class="text-info">tests/</code></th><td>Pruebas automatizadas.</td></tr>
+<tr><th scope="row"><code class="text-info">translations/</code></th><td>Archivos de traducción para internacionalización.</td></tr>
+<tr><th scope="row"><code class="text-info">var/</code></th><td>Archivos generados: caché y registros (logs).</td></tr>
+<tr><th scope="row"><code class="text-info">vendor/</code></th><td>Dependencias instaladas por Composer.</td></tr>
+<tr><th scope="row"><code class="text-info">.env</code></th><td>Variables de entorno por defecto.</td></tr>
+<tr><th scope="row"><code class="text-info">composer.json</code> y <code class="text-info">symfony.lock</code></th><td>Dependencias del proyecto y registro de las recetas aplicadas por Flex.</td></tr>
+</tbody></table></div>
+                            <p class="card-text">Solo <code class="text-info">public/</code> es accesible desde el servidor web; así no se exponen archivos de configuración ni código fuente.</p>
+
+                            <a href="guia.html" class="btn btn-info fw-bold">Volver a la guía</a>
+                        </div>
+                    </div>
+                </article>
+
+                <h3 class="text-dark fw-bold mt-4">También te puede interesar</h3>
+                <div class="row g-3">
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-arquitectura.jpg" class="card-img-top object-fit-cover" alt="Arquitectura de Symfony">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Arquitectura de Symfony</h5>
+                                
+                                <p class="card-text">Componentes, patrones de diseño y ciclo petición-respuesta.</p>
+                                <a href="arquitectura.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-desarrollo.jpg" class="card-img-top object-fit-cover" alt="Desarrollo de aplicaciones">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Desarrollo de aplicaciones</h5>
+                                
+                                <p class="card-text">Rutas, Twig, Doctrine, formularios y seguridad.</p>
+                                <a href="desarrollo.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-4">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/nota-ecosistema.jpg" class="card-img-top object-fit-cover" alt="Ecosistema de Symfony">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Ecosistema y comunidad</h5>
+                                
+                                <p class="card-text">Herramientas, ventajas, comparación con Laravel y casos de uso.</p>
+                                <a href="ecosistema.html" class="btn btn-info fw-bold">Leer más</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+            </section>
+
+            <aside class="col-12 col-lg-4 p-4 bg-info-subtle text-dark rounded-end-3">
+                <h3 class="text-info-emphasis fw-bold">Información de la guía</h3>
+
+                <div class="list-group shadow-lg mb-4">
+                    <a href="index.html" class="list-group-item list-group-item-action">Conoce Symfony</a>
+                    <a href="guia.html" class="list-group-item list-group-item-action">Guía</a>
+                    <a href="componentes.html" class="list-group-item list-group-item-action">Componentes</a>
+                    <a href="versiones.html" class="list-group-item list-group-item-action">Versiones</a>
+                </div>
+
+                <h3 class="text-info-emphasis fw-bold">LOGO SYMFONY</h3>
+                <figure class="figure">
+                    <img src="imagenes/logo-symfony.jpg" class="figure-img img-fluid rounded border border-dark border-2" alt="Logo Symfony">
+                    <figcaption class="figure-caption text-dark fw-semibold">LOGO SYMFONY.</figcaption>
+                </figure>
+
+                <h3 class="text-info-emphasis fw-bold">Enlaces oficiales</h3>
+                <div class="list-group shadow-lg mb-4">
+                    <a href="https://symfony.com/doc/current/index.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                    <a href="https://symfony.com/releases" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Versiones y soporte</a>
+                    <a href="https://github.com/symfony/symfony" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                    <a href="https://getcomposer.org/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Composer</a>
+                    <a href="https://twig.symfony.com/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Twig</a>
+                    <a href="https://www.doctrine-project.org/projects/orm.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Doctrine ORM</a>
+                </div>
+
+                <h3 class="my-4 text-info-emphasis fw-bold">Ficha técnica</h3>
+                <ul class="list-group shadow-lg">
+                    <li class="list-group-item"><strong>Creador:</strong> Fabien Potencier (SensioLabs)</li>
+                    <li class="list-group-item"><strong>Primera versión:</strong> 2005 (1.0 estable en 2007)</li>
+                    <li class="list-group-item"><strong>Lenguaje:</strong> PHP</li>
+                    <li class="list-group-item"><strong>Licencia:</strong> MIT (software libre)</li>
+                    <li class="list-group-item"><strong>Versión estable:</strong> 8.2 (parche 8.2.1, diciembre de 2026)</li>
+                    <li class="list-group-item"><strong>Versión LTS:</strong> 7.4</li>
+                </ul>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="container rounded-bottom-4 overflow-hidden">
+        <div class="row">
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Quiénes somos</h4>
+                <p class="lh-lg">
+                    Somos estudiantes de Ingeniería de Sistemas de la Universidad Boliviana de Informática.
+                    Esta guía forma parte del trabajo de Tecnología II sobre Symfony, el framework de código
+                    abierto basado en PHP, y resume el contenido de nuestro informe técnico.
+                </p>
+                <a href="recursos.html#creditos" class="btn btn-outline-info btn-sm fw-semibold">Ver integrantes</a>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Aprende Symfony</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/book" class="link-info" target="_blank" rel="noopener noreferrer">Libro oficial: Symfony: The Fast Track</a></li>
+                    <li><a href="https://symfony.com/doc/current/best_practices.html" class="link-info" target="_blank" rel="noopener noreferrer">Buenas prácticas oficiales</a></li>
+                    <li><a href="https://github.com/symfony/demo" class="link-info" target="_blank" rel="noopener noreferrer">Aplicación de ejemplo Symfony Demo</a></li>
+                    <li><a href="https://symfonycasts.com/" class="link-info" target="_blank" rel="noopener noreferrer">Cursos en video de SymfonyCasts</a></li>
+                </ul>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Comunidad</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/blog/" class="link-info" target="_blank" rel="noopener noreferrer">Blog oficial y novedades</a></li>
+                    <li><a href="https://symfony.com/slack" class="link-info" target="_blank" rel="noopener noreferrer">Slack de Symfony</a></li>
+                    <li><a href="https://stackoverflow.com/questions/tagged/symfony" class="link-info" target="_blank" rel="noopener noreferrer">Preguntas en Stack Overflow</a></li>
+                    <li><a href="https://live.symfony.com/" class="link-info" target="_blank" rel="noopener noreferrer">Conferencias SymfonyLive y SymfonyCon</a></li>
+                </ul>
+            </section>
+
+        </div>
+        <p class="row bg-black text-white-50 small mb-0 py-2 justify-content-center">Symfony es una marca registrada de Symfony SAS. Trabajo académico sin fines comerciales.</p>
+    </footer>
+
+    <!-- Funcion de busqueda -->
+    <script>
+        function buscarPagina(event) {
+            event.preventDefault();
+
+            var texto = document.getElementById("busqueda").value.toLowerCase().trim();
+
+            var paginas = {
+                "inicio": "index.html",
+                "symfony": "index.html",
+                "guia": "guia.html",
+                "guía": "guia.html",
+                "instalacion": "instalacion.html",
+                "instalación": "instalacion.html",
+                "composer": "instalacion.html",
+                "requisitos": "instalacion.html",
+                "estructura": "instalacion.html",
+                "flex": "instalacion.html",
+                "arquitectura": "arquitectura.html",
+                "historia": "arquitectura.html",
+                "patrones": "arquitectura.html",
+                "desarrollo": "desarrollo.html",
+                "rutas": "desarrollo.html",
+                "controladores": "desarrollo.html",
+                "twig": "desarrollo.html",
+                "doctrine": "desarrollo.html",
+                "formularios": "desarrollo.html",
+                "seguridad": "desarrollo.html",
+                "pruebas": "desarrollo.html",
+                "despliegue": "desarrollo.html",
+                "ecosistema": "ecosistema.html",
+                "comunidad": "ecosistema.html",
+                "laravel": "ecosistema.html",
+                "ventajas": "ecosistema.html",
+                "componentes": "componentes.html",
+                "versiones": "versiones.html",
+                "lts": "versiones.html",
+                "recursos": "recursos.html",
+                "aprender": "recursos.html",
+                "comunidad oficial": "recursos.html",
+                "integrantes": "recursos.html",
+                "creditos": "recursos.html",
+                "créditos": "recursos.html",
+                "contacto": "recursos.html"
+            };
+
+            if (paginas[texto]) {
+                window.location.href = paginas[texto];
+            } else {
+                alert("No se encontró ninguna página con ese nombre.");
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

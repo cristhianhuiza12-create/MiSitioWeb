@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes | Guía Symfony</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-body-secondary text-dark">
+
+    <header class="container mt-4 bg-dark text-white rounded-top-4 py-3">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-2 p-3 d-flex justify-content-center">
+                <a href="index.html">
+                    <img src="imagenes/logo-symfony.jpg" alt="Logo Guía Symfony" width="120" height="120"
+                        class="img-fluid p-2 border border-3 border-info rounded-circle bg-white">
+                </a>
+            </div>
+
+            <nav class="navbar navbar-expand-lg bg-dark col-12 col-lg-10" data-bs-theme="dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold text-white" href="index.html">Guía Symfony</a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="index.html">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="guia.html">Guía</a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Documentación
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="instalacion.html">Instalación</a></li>
+                                    <li><a class="dropdown-item" href="arquitectura.html">Arquitectura</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="desarrollo.html">Desarrollo de aplicaciones</a></li>
+                                    <li><a class="dropdown-item" href="ecosistema.html">Ecosistema y comunidad</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="recursos.html">Recursos</a>
+                            </li>
+                        </ul>
+
+                        <form class="d-flex" role="search" onsubmit="buscarPagina(event)">
+                            <input class="form-control me-2 bg-white text-dark border-info" type="search" id="busqueda"
+                                placeholder="Buscar" aria-label="Buscar" required>
+                            <button class="btn btn-info fw-semibold" type="submit">Buscar</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container bg-secondary-subtle p-4 text-dark">
+        <div class="row">
+
+            <section class="col-12 col-lg-8 p-4 bg-white text-dark">
+                <h2 class="text-dark fw-bold text-center mb-3">Componentes de Symfony</h2>
+
+                <p class="text-center mb-4">
+                    Cada componente puede usarse de forma independiente en cualquier proyecto PHP mediante Composer.
+                    Laravel y Drupal, por ejemplo, reutilizan componentes de Symfony.
+                </p>
+
+                <div class="row g-4 mb-4">
+
+                    <article class="col-12 col-md-6">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/componente-http.jpg" class="card-img-top object-fit-cover" alt="Componentes HTTP y rutas">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">HTTP y rutas</h5>
+                                <p class="card-text">La base de todo: peticiones, respuestas, rutas y el proceso que las conecta.</p>
+                                <p class="mb-0"><span class="badge bg-info text-dark me-1 mb-1">HttpFoundation</span><span class="badge bg-info text-dark me-1 mb-1">HttpKernel</span><span class="badge bg-info text-dark me-1 mb-1">Routing</span><span class="badge bg-info text-dark me-1 mb-1">HttpClient</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-6">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/componente-datos.jpg" class="card-img-top object-fit-cover" alt="Componentes de datos y formularios">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Datos y formularios</h5>
+                                <p class="card-text">Formularios, validación, conversión de objetos a JSON o XML y caché.</p>
+                                <p class="mb-0"><span class="badge bg-info text-dark me-1 mb-1">Form</span><span class="badge bg-info text-dark me-1 mb-1">Validator</span><span class="badge bg-info text-dark me-1 mb-1">Serializer</span><span class="badge bg-info text-dark me-1 mb-1">Cache</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-6">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/componente-seguridad.jpg" class="card-img-top object-fit-cover" alt="Componentes de seguridad y consola">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Seguridad y consola</h5>
+                                <p class="card-text">Autenticación, comandos para la terminal y herramientas de depuración.</p>
+                                <p class="mb-0"><span class="badge bg-info text-dark me-1 mb-1">Security</span><span class="badge bg-info text-dark me-1 mb-1">Console</span><span class="badge bg-info text-dark me-1 mb-1">Process</span><span class="badge bg-info text-dark me-1 mb-1">VarDumper</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="col-12 col-md-6">
+                        <div class="card shadow-lg h-100 bg-dark text-white border-info border-2">
+                            <div class="ratio ratio-16x9">
+                                <img src="imagenes/componente-mensajeria.jpg" class="card-img-top object-fit-cover" alt="Componentes de mensajería y tareas">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Mensajería y tareas</h5>
+                                <p class="card-text">Procesamiento asíncrono, correos, flujos de trabajo y tareas programadas.</p>
+                                <p class="mb-0"><span class="badge bg-info text-dark me-1 mb-1">Messenger</span><span class="badge bg-info text-dark me-1 mb-1">Mailer y Notifier</span><span class="badge bg-info text-dark me-1 mb-1">Workflow</span><span class="badge bg-info text-dark me-1 mb-1">Scheduler</span></p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <h3 class="text-dark fw-bold">Catálogo de componentes principales</h3>
+                <div class="table-responsive"><table class="table table-striped table-bordered align-middle"><thead><tr><th scope="col">Componente</th><th scope="col">Función</th></tr></thead><tbody>
+<tr><th scope="row">HttpFoundation</th><td>Abstracción orientada a objetos de la petición y la respuesta HTTP.</td></tr>
+<tr><th scope="row">HttpKernel</th><td>Define el proceso que convierte una petición en una respuesta y los eventos del núcleo.</td></tr>
+<tr><th scope="row">Routing</th><td>Asocia URL con controladores y genera URL a partir de nombres de ruta.</td></tr>
+<tr><th scope="row">DependencyInjection</th><td>Contenedor de servicios con autoconfiguración y autowiring.</td></tr>
+<tr><th scope="row">EventDispatcher</th><td>Sistema de eventos y escuchas para comunicar partes de la aplicación.</td></tr>
+<tr><th scope="row">Console</th><td>Creación de comandos para la línea de comandos.</td></tr>
+<tr><th scope="row">Form</th><td>Construcción, procesamiento y reutilización de formularios web.</td></tr>
+<tr><th scope="row">Validator</th><td>Validación de objetos mediante restricciones declarativas.</td></tr>
+<tr><th scope="row">Security</th><td>Autenticación, autorización, roles y control de acceso.</td></tr>
+<tr><th scope="row">Serializer</th><td>Conversión de objetos a formatos como JSON o XML y viceversa.</td></tr>
+<tr><th scope="row">Translation</th><td>Internacionalización y localización de textos.</td></tr>
+<tr><th scope="row">Cache</th><td>Sistema de caché compatible con estándares PSR.</td></tr>
+<tr><th scope="row">Config y Yaml</th><td>Carga, validación y lectura de configuraciones y archivos YAML.</td></tr>
+<tr><th scope="row">Finder y Filesystem</th><td>Búsqueda de archivos y operaciones sobre el sistema de archivos.</td></tr>
+<tr><th scope="row">Process</th><td>Ejecución de comandos del sistema operativo en procesos independientes.</td></tr>
+<tr><th scope="row">HttpClient</th><td>Cliente HTTP para consumir servicios y APIs externas.</td></tr>
+<tr><th scope="row">Mailer y Notifier</th><td>Envío de correos electrónicos y notificaciones por distintos canales.</td></tr>
+<tr><th scope="row">Messenger</th><td>Mensajería y procesamiento asíncrono mediante buses y transportes.</td></tr>
+<tr><th scope="row">Workflow</th><td>Modelado de máquinas de estado y flujos de trabajo.</td></tr>
+<tr><th scope="row">Lock y RateLimiter</th><td>Bloqueos de recursos y limitación del número de peticiones.</td></tr>
+<tr><th scope="row">Scheduler</th><td>Planificación de tareas recurrentes.</td></tr>
+<tr><th scope="row">Uid y Clock</th><td>Generación de identificadores únicos y manejo del tiempo.</td></tr>
+<tr><th scope="row">VarDumper</th><td>Volcado legible de variables para depuración.</td></tr>
+<tr><th scope="row">ExpressionLanguage</th><td>Motor de expresiones para reglas dinámicas.</td></tr>
+<tr><th scope="row">AssetMapper</th><td>Gestión de recursos como CSS y JavaScript sin proceso de compilación.</td></tr>
+</tbody></table></div>
+            </section>
+
+            <aside class="col-12 col-lg-4 p-4 bg-info-subtle text-dark rounded-end-3">
+                <h3 class="text-info-emphasis fw-bold">Información de la guía</h3>
+
+                <div class="list-group shadow-lg mb-4">
+                    <a href="index.html" class="list-group-item list-group-item-action">Conoce Symfony</a>
+                    <a href="guia.html" class="list-group-item list-group-item-action">Guía</a>
+                    <a href="componentes.html" class="list-group-item list-group-item-action active bg-dark border-dark fw-bold" aria-current="true">Componentes</a>
+                    <a href="versiones.html" class="list-group-item list-group-item-action">Versiones</a>
+                </div>
+
+                <h3 class="text-info-emphasis fw-bold">LOGO SYMFONY</h3>
+                <figure class="figure">
+                    <img src="imagenes/logo-symfony.jpg" class="figure-img img-fluid rounded border border-dark border-2" alt="Logo Symfony">
+                    <figcaption class="figure-caption text-dark fw-semibold">LOGO SYMFONY.</figcaption>
+                </figure>
+
+                <h3 class="text-info-emphasis fw-bold">Enlaces oficiales</h3>
+                <div class="list-group shadow-lg mb-4">
+                    <a href="https://symfony.com/doc/current/index.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                    <a href="https://symfony.com/releases" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Versiones y soporte</a>
+                    <a href="https://github.com/symfony/symfony" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
+                    <a href="https://getcomposer.org/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Composer</a>
+                    <a href="https://twig.symfony.com/" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Twig</a>
+                    <a href="https://www.doctrine-project.org/projects/orm.html" class="list-group-item list-group-item-action" target="_blank" rel="noopener noreferrer">Doctrine ORM</a>
+                </div>
+
+                <h3 class="my-4 text-info-emphasis fw-bold">Ficha técnica</h3>
+                <ul class="list-group shadow-lg">
+                    <li class="list-group-item"><strong>Creador:</strong> Fabien Potencier (SensioLabs)</li>
+                    <li class="list-group-item"><strong>Primera versión:</strong> 2005 (1.0 estable en 2007)</li>
+                    <li class="list-group-item"><strong>Lenguaje:</strong> PHP</li>
+                    <li class="list-group-item"><strong>Licencia:</strong> MIT (software libre)</li>
+                    <li class="list-group-item"><strong>Versión estable:</strong> 8.2 (parche 8.2.1, diciembre de 2026)</li>
+                    <li class="list-group-item"><strong>Versión LTS:</strong> 7.4</li>
+                </ul>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="container rounded-bottom-4 overflow-hidden">
+        <div class="row">
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Quiénes somos</h4>
+                <p class="lh-lg">
+                    Somos estudiantes de Ingeniería de Sistemas de la Universidad Boliviana de Informática.
+                    Esta guía forma parte del trabajo de Tecnología II sobre Symfony, el framework de código
+                    abierto basado en PHP, y resume el contenido de nuestro informe técnico.
+                </p>
+                <a href="recursos.html#creditos" class="btn btn-outline-info btn-sm fw-semibold">Ver integrantes</a>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Aprende Symfony</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/book" class="link-info" target="_blank" rel="noopener noreferrer">Libro oficial: Symfony: The Fast Track</a></li>
+                    <li><a href="https://symfony.com/doc/current/best_practices.html" class="link-info" target="_blank" rel="noopener noreferrer">Buenas prácticas oficiales</a></li>
+                    <li><a href="https://github.com/symfony/demo" class="link-info" target="_blank" rel="noopener noreferrer">Aplicación de ejemplo Symfony Demo</a></li>
+                    <li><a href="https://symfonycasts.com/" class="link-info" target="_blank" rel="noopener noreferrer">Cursos en video de SymfonyCasts</a></li>
+                </ul>
+            </section>
+
+            <section class="col-12 col-lg-4 bg-dark text-white p-3">
+                <h4 class="text-uppercase fw-bold text-decoration-underline">Comunidad</h4>
+                <ul class="list-unstyled lh-lg mb-0">
+                    <li><a href="https://symfony.com/blog/" class="link-info" target="_blank" rel="noopener noreferrer">Blog oficial y novedades</a></li>
+                    <li><a href="https://symfony.com/slack" class="link-info" target="_blank" rel="noopener noreferrer">Slack de Symfony</a></li>
+                    <li><a href="https://stackoverflow.com/questions/tagged/symfony" class="link-info" target="_blank" rel="noopener noreferrer">Preguntas en Stack Overflow</a></li>
+                    <li><a href="https://live.symfony.com/" class="link-info" target="_blank" rel="noopener noreferrer">Conferencias SymfonyLive y SymfonyCon</a></li>
+                </ul>
+            </section>
+
+        </div>
+        <p class="row bg-black text-white-50 small mb-0 py-2 justify-content-center">Symfony es una marca registrada de Symfony SAS. Trabajo académico sin fines comerciales.</p>
+    </footer>
+
+    <!-- Funcion de busqueda -->
+    <script>
+        function buscarPagina(event) {
+            event.preventDefault();
+
+            var texto = document.getElementById("busqueda").value.toLowerCase().trim();
+
+            var paginas = {
+                "inicio": "index.html",
+                "symfony": "index.html",
+                "guia": "guia.html",
+                "guía": "guia.html",
+                "instalacion": "instalacion.html",
+                "instalación": "instalacion.html",
+                "composer": "instalacion.html",
+                "requisitos": "instalacion.html",
+                "estructura": "instalacion.html",
+                "flex": "instalacion.html",
+                "arquitectura": "arquitectura.html",
+                "historia": "arquitectura.html",
+                "patrones": "arquitectura.html",
+                "desarrollo": "desarrollo.html",
+                "rutas": "desarrollo.html",
+                "controladores": "desarrollo.html",
+                "twig": "desarrollo.html",
+                "doctrine": "desarrollo.html",
+                "formularios": "desarrollo.html",
+                "seguridad": "desarrollo.html",
+                "pruebas": "desarrollo.html",
+                "despliegue": "desarrollo.html",
+                "ecosistema": "ecosistema.html",
+                "comunidad": "ecosistema.html",
+                "laravel": "ecosistema.html",
+                "ventajas": "ecosistema.html",
+                "componentes": "componentes.html",
+                "versiones": "versiones.html",
+                "lts": "versiones.html",
+                "recursos": "recursos.html",
+                "aprender": "recursos.html",
+                "comunidad oficial": "recursos.html",
+                "integrantes": "recursos.html",
+                "creditos": "recursos.html",
+                "créditos": "recursos.html",
+                "contacto": "recursos.html"
+            };
+
+            if (paginas[texto]) {
+                window.location.href = paginas[texto];
+            } else {
+                alert("No se encontró ninguna página con ese nombre.");
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
